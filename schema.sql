@@ -30,3 +30,7 @@ create policy "own items: select" on public.items for select to authenticated us
 create policy "own items: insert" on public.items for insert to authenticated with check (user_id = auth.uid());
 create policy "own items: update" on public.items for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "own items: delete" on public.items for delete to authenticated using (user_id = auth.uid());
+
+-- Права для вошедших пользователей. Новые проекты Supabase не выдают их сами.
+-- Правила выше всё равно не дают видеть чужие строки.
+grant select, insert, update, delete on public.items to authenticated;
