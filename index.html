@@ -34,12 +34,12 @@ main{padding:4px clamp(16px,3vw,40px) 48px;max-width:1440px;margin:0 auto}
 .go button small{font-size:clamp(15px,1.5vw,22px);font-weight:700;opacity:.7}
 #buyBtn{background:var(--sun)}
 #sellBtn{background:var(--green);color:#fff}
-.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.5vw,20px);margin:clamp(16px,2vw,24px) 0 0}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.5vw,20px);margin:clamp(16px,2vw,24px) 0 0}
 .nums div{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(12px,1.6vw,24px)}
 .nums b{display:block;font-size:clamp(22px,2.6vw,38px);font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
 .nums span{font-size:clamp(14px,1.1vw,17px);color:var(--mute)}
 .nums .g b{color:var(--green)}
-@media(max-width:1000px){.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.nums em{display:block;font-style:normal;font-weight:800;font-size:clamp(13px,1vw,15px);color:var(--green);margin-top:4px}
 @media(max-width:620px){.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 h2{font-size:clamp(24px,2.2vw,32px);font-weight:900;margin:28px 0 10px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -106,20 +106,6 @@ dialog::backdrop{background:rgba(36,33,29,.35)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
 #toast{position:fixed;inset-inline:0;bottom:20px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:12px 20px;border-radius:16px;font-weight:700;display:none;z-index:9}
-/* chat */
-#chatBtn{position:fixed;right:20px;bottom:20px;z-index:5;background:var(--ink);color:#fff;min-height:56px;padding:0 22px;border-radius:99px;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-#chatBox{position:fixed;right:20px;bottom:20px;z-index:6;width:min(420px,calc(100vw - 24px));height:min(640px,calc(100vh - 40px));background:#fff;border:2px solid var(--line);border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
-#chatBox header{padding:14px 16px;border-bottom:2px solid var(--line);margin:0;max-width:none}
-#chatBox header b{font-size:20px;font-weight:900;margin-inline-end:auto}
-#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
-.m{max-width:88%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
-.m.u{align-self:flex-end;background:var(--sun)}
-.m.a{align-self:flex-start;background:#fff;border:2px solid var(--line)}
-.m .ok{display:block;font-size:14px;color:var(--green);font-weight:800;margin-top:6px}
-#chatForm{display:flex;gap:8px;padding:10px;border-top:2px solid var(--line)}
-#chatIn{flex:1;min-height:52px;max-height:140px;resize:none;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font:inherit;font-size:16px}
-#chatSend{background:var(--ink);color:#fff;width:56px;padding:0}
-@media(max-width:560px){#chatBox{right:12px;bottom:12px;height:calc(100vh - 24px)}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -161,9 +147,8 @@ dialog::backdrop{background:rgba(36,33,29,.35)}
   </div>
   <div class="nums">
     <div class="g"><b id="nMonth">0 zł</b><span>заработал в этом месяце</span></div>
-    <div><b id="nPlan">0 zł</b><span>план на этот месяц</span></div>
     <div><b id="nMoney">0 zł</b><span id="nMoneyL">денег в вещах сейчас</span></div>
-    <div><b id="nPot">0 zł</b><span id="nPotL">можно выручить за вещи по плану</span></div>
+    <div><b id="nPot">0 zł</b><span>предполагаемая стоимость вещей на складе</span><em id="nPotP" hidden></em></div>
     <div class="g"><b id="nAll">0 zł</b><span>заработал всего</span></div>
   </div>
 
@@ -184,12 +169,6 @@ dialog::backdrop{background:rgba(36,33,29,.35)}
 <div id="setup" hidden style="max-width:520px;margin:10vh auto;padding:0 16px"><div class="empty" id="setupMsg">Сайт ещё не подключён к базе.</div></div>
 
 <dialog id="wiz"><div id="wizBody"></div></dialog>
-<button id="chatBtn" hidden>Написать Claude</button>
-<section id="chatBox" hidden>
-  <header><b>Claude</b><button class="small" id="chatClear">Очистить</button><button class="small" id="chatClose">Закрыть</button></header>
-  <div id="msgs"></div>
-  <form id="chatForm"><textarea id="chatIn" rows="2" placeholder="Например: купил Carhartt за 120, доставка 15, продам за 200–250"></textarea><button id="chatSend" aria-label="Отправить">→</button></form>
-</section>
 <div id="toast"></div>
 
 <script>addEventListener('error',e=>{const t=document.getElementById('toast');if(t){t.textContent='Ошибка: '+(e.message||e.error||'неизвестно');t.style.display='block'}});addEventListener('unhandledrejection',e=>{const t=document.getElementById('toast');if(t){t.textContent='Ошибка: '+(e.reason?.message||e.reason);t.style.display='block'}})</script>
@@ -236,16 +215,14 @@ function render(){
   const now=new Date(),cur=dstr(now).slice(0,7);
   const S=items.filter(sold),left=items.filter(i=>!sold(i));
   const mProfit=S.filter(i=>mKey(i.sellDate)===cur).reduce((a,i)=>a+profit(i),0);
-  const plan=items.filter(i=>mKey(i.buyDate)===cur).reduce((a,i)=>a+(planProfit(i)??0),0);
   $('hello').textContent=items.length?`${MON[now.getMonth()]}: заработал ${fmt(mProfit)}`:'Привет! Нажми «Купил», чтобы начать';
   $('nMonth').textContent=fmt(mProfit);
-  $('nPlan').textContent=fmt(plan);
   $('nMoney').textContent=fmt(left.reduce((a,i)=>a+cost(i),0));
   const lb=left.reduce((a,i)=>a+(+i.buyPrice||0),0),ld=left.reduce((a,i)=>a+(+i.delivery||0),0);
   $('nMoneyL').textContent=ld?`в вещах: ${fmt(lb)} + доставка ${fmt(ld)}`:'денег в вещах сейчас';
   const pot=left.reduce((a,i)=>a+(planMid(i)??0),0),potP=left.reduce((a,i)=>a+(planProfit(i)??0),0);
   $('nPot').textContent=fmt(pot);
-  $('nPotL').textContent=left.some(i=>planMid(i)!=null)?`можно выручить по плану, прибыль ${sfmt(potP)}`:'можно выручить по плану';
+  $('nPotP').hidden=!left.some(i=>planMid(i)!=null);$('nPotP').textContent=`предполагаемая прибыль ${sfmt(potP)}, по средней цене из плана`;
   $('nAll').textContent=fmt(S.reduce((a,i)=>a+profit(i),0));
   const rows=[];for(let k=5;k>=0;k--){const d=new Date(now.getFullYear(),now.getMonth()-k,1),key=d.getFullYear()+'-'+pad(d.getMonth()+1);
     const bought=items.filter(i=>mKey(i.buyDate)===key),soldM=S.filter(i=>mKey(i.sellDate)===key);
@@ -407,31 +384,8 @@ $('logout').onclick=async()=>{await sb.auth.signOut();items=[]};
 
 function show(session){const s=session?.data?.session??session;
   $('login').hidden=!!s;$('app').hidden=!s;$('logout').hidden=!s;$('who').textContent=s?.user?.email||'';
-  if(s)load();chatInit(s)}
+  if(s)load()}
 
-
-/* ---------- chat (только для владельца) ---------- */
-let chat=[],chatKey='',chatBusy=false;
-const CHAT_HELLO='Привет! Пиши как другу: «купил Carhartt за 120, доставка 15, продам за 200–250», «приехала куртка», «продал Stone Island за 450». Я всё запишу. Можно и спросить, что лучше продаётся.';
-function renderChat(){const box=$('msgs');
-  box.innerHTML=`<div class="m a">${esc(CHAT_HELLO)}</div>`+chat.map(m=>`<div class="m ${m.role==='user'?'u':'a'}">${esc(m.content)}${(m.done||[]).map(d=>`<span class="ok">✓ ${esc(d)}</span>`).join('')}</div>`).join('');
-  box.scrollTop=box.scrollHeight}
-const saveChat=()=>{try{localStorage.setItem(chatKey,JSON.stringify(chat.slice(-40)))}catch{}};
-async function chatInit(session){$('chatBtn').hidden=true;$('chatBox').hidden=true;if(!session)return;
-  chatKey='tovarka-chat-'+session.user.id;try{chat=JSON.parse(localStorage.getItem(chatKey)||'[]')}catch{chat=[]}
-  try{const{data}=await sb.functions.invoke('chat',{body:{ping:true}});if(data?.allowed){$('chatBtn').hidden=false;renderChat()}}catch{}}
-$('chatBtn').onclick=()=>{$('chatBox').hidden=false;$('chatBtn').hidden=true;renderChat();$('chatIn').focus()};
-$('chatClose').onclick=()=>{$('chatBox').hidden=true;$('chatBtn').hidden=false};
-$('chatClear').onclick=()=>{chat=[];saveChat();renderChat()};
-async function chatSend(){const text=$('chatIn').value.trim();if(!text||chatBusy)return;chatBusy=true;$('chatSend').disabled=true;$('chatIn').value='';
-  chat.push({role:'user',content:text});const wait={role:'assistant',content:'Думаю…'};chat.push(wait);renderChat();
-  try{const{data,error}=await sb.functions.invoke('chat',{body:{messages:chat.slice(0,-1).slice(-20).map(m=>({role:m.role,content:m.content})),today:today()}});
-    if(error){let t=error.message;try{t=(await error.context.json()).error||t}catch{}throw new Error(t)}
-    wait.content=data.reply||'…';wait.done=data.done||[];if(wait.done.length)load()}
-  catch(e){wait.content='Не получилось: '+(e.message||e)}
-  chatBusy=false;$('chatSend').disabled=false;saveChat();renderChat()}
-$('chatForm').addEventListener('submit',e=>{e.preventDefault();chatSend()});
-$('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();chatSend()}});
 
 /* ---------- boot ---------- */
 const cfg=window.TOVARKA||{};
