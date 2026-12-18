@@ -22,25 +22,25 @@ button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 input{background:#fff;border:2px solid var(--line);border-radius:14px;min-height:52px;padding:10px 14px;font-size:18px;width:100%}
 input:focus{border-color:var(--sun);outline:none}
-header{display:flex;align-items:center;gap:10px;padding:14px clamp(16px,3vw,28px);max-width:960px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;padding:14px clamp(16px,3vw,28px);max-width:1440px;margin:0 auto}
 header h1{margin:0 auto 0 0;font-size:26px;font-weight:900}
 header h1 span{background:var(--sun);padding:2px 12px;border-radius:12px}
 #who{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw}
 .small{min-height:40px;font-size:15px;padding:0 14px}
-main{padding:4px clamp(16px,3vw,28px) 48px;max-width:960px;margin:0 auto}
-.hello{font-size:clamp(26px,4.5vw,40px);font-weight:900;line-height:1.1;margin:6px 0 16px}
-.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.go button{min-height:120px;border-radius:26px;font-size:clamp(26px,4vw,34px);font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.go button small{font-size:15px;font-weight:700;opacity:.7}
+main{padding:4px clamp(16px,3vw,40px) 48px;max-width:1440px;margin:0 auto}
+.hello{font-size:clamp(26px,4vw,56px);font-weight:900;line-height:1.1;margin:6px 0 16px}
+.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.go button{min-height:clamp(120px,34vh,340px);border-radius:clamp(26px,3vw,40px);font-size:clamp(28px,5vw,72px);font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.go button small{font-size:clamp(15px,1.5vw,22px);font-weight:700;opacity:.7}
 #buyBtn{background:var(--sun)}
 #sellBtn{background:var(--green);color:#fff}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 0}
-.nums div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
-.nums b{display:block;font-size:22px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
-.nums span{font-size:14px;color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.5vw,20px);margin:clamp(16px,2vw,24px) 0 0}
+.nums div{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(12px,1.6vw,24px)}
+.nums b{display:block;font-size:clamp(22px,2.6vw,38px);font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.nums span{font-size:clamp(14px,1.1vw,17px);color:var(--mute)}
 .nums .g b{color:var(--green)}
 @media(max-width:620px){.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-h2{font-size:24px;font-weight:900;margin:28px 0 10px}
+h2{font-size:clamp(24px,2.2vw,32px);font-weight:900;margin:28px 0 10px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{min-height:42px;font-size:15px;font-weight:700;background:#fff;border:2px solid var(--line)}
 .chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -56,7 +56,7 @@ h2{font-size:24px;font-weight:900;margin:28px 0 10px}
 .pill.sold{background:var(--greenL);color:var(--green)}
 .pill.road{background:#fff3c4}
 .pos{color:var(--green);font-weight:800}.neg{color:var(--red);font-weight:800}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:10px}
 .c{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
 .c .nm{font-weight:800;font-size:18px;line-height:1.2}
 .c .meta{font-size:14px;color:var(--mute)}
