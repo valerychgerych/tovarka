@@ -165,12 +165,12 @@ dialog::backdrop{background:rgba(36,33,29,.35)}
   <div class="note" id="tip" hidden></div>
 </main>
 
-<div id="setup" hidden style="max-width:520px;margin:10vh auto;padding:0 16px"><div class="empty">Сайт ещё не подключён к базе. Впиши адрес и ключ Supabase в файл config.js.</div></div>
+<div id="setup" hidden style="max-width:520px;margin:10vh auto;padding:0 16px"><div class="empty" id="setupMsg">Сайт ещё не подключён к базе.</div></div>
 
 <dialog id="wiz"><div id="wizBody"></div></dialog>
 <div id="toast"></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 {
@@ -385,7 +385,7 @@ function show(session){const s=session?.data?.session??session;
 
 /* ---------- boot ---------- */
 const cfg=window.TOVARKA||{};
-if(!cfg.url||!cfg.anonKey||!window.supabase){$('setup').hidden=false}
+if(!cfg.url||!cfg.anonKey||!window.supabase){$('setup').hidden=false;if(cfg.url&&cfg.anonKey)$('setupMsg').textContent='Не загрузилась библиотека для входа. Проверь интернет и обнови страницу. Если не помогло, отключи блокировщик рекламы для этого сайта.'}
 else{
   sb=window.supabase.createClient(cfg.url,cfg.anonKey);
   let last=undefined;
