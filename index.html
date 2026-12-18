@@ -14,7 +14,7 @@
 <style>
 :root{color-scheme:light;--bg:#fbfaf7;--card:#fff;--line:#ebe7de;--ink:#24211d;--mute:#8a8378;--sun:#ffd84a;--green:#1f9d57;--greenL:#e4f5ec;--red:#d9472f;--chip:#f2efe8}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:linear-gradient(rgba(251,250,247,.62),rgba(251,250,247,.8)),url(bg.svg) center bottom/cover fixed var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:0 18px;background:var(--chip);font-weight:800}
 button:active{transform:scale(.97)}
@@ -28,7 +28,7 @@ header h1 span{background:var(--sun);padding:2px 12px;border-radius:12px}
 #who{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw}
 .small{min-height:40px;font-size:15px;padding:0 14px}
 main{padding:4px clamp(16px,3vw,40px) 48px;max-width:1440px;margin:0 auto}
-.hello{font-size:clamp(26px,4vw,56px);font-weight:900;line-height:1.1;margin:6px 0 16px}
+.hello{text-shadow:0 1px 14px rgba(251,250,247,.95);font-size:clamp(26px,4vw,56px);font-weight:900;line-height:1.1;margin:6px 0 16px}
 .go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
 .go button{min-height:clamp(120px,34vh,340px);border-radius:clamp(26px,3vw,40px);font-size:clamp(28px,5vw,72px);font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .go button small{font-size:clamp(15px,1.5vw,22px);font-weight:700;opacity:.7}
