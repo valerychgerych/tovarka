@@ -170,6 +170,7 @@ dialog::backdrop{background:rgba(36,33,29,.35)}
 <dialog id="wiz"><div id="wizBody"></div></dialog>
 <div id="toast"></div>
 
+<script>addEventListener('error',e=>{const t=document.getElementById('toast');if(t){t.textContent='Ошибка: '+(e.message||e.error||'неизвестно');t.style.display='block'}});addEventListener('unhandledrejection',e=>{const t=document.getElementById('toast');if(t){t.textContent='Ошибка: '+(e.reason?.message||e.reason);t.style.display='block'}})</script>
 <script src="config.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
