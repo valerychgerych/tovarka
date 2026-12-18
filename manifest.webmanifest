@@ -3,7 +3,7 @@
   "short_name": "Товарка",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#ecdfc6",
-  "theme_color": "#ecdfc6",
+  "background_color": "#fbfaf7",
+  "theme_color": "#ffd84a",
   "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }
