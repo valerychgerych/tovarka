@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Товарка</title>
+<meta name="theme-color" content="#ffd84a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbfaf7;--card:#fff;--line:#ebe7de;--ink:#24211d;--mute:#8a8378;--sun:#ffd84a;--green:#1f9d57;--greenL:#e4f5ec;--red:#d9472f;--chip:#f2efe8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:0 18px;background:var(--chip);font-weight:800}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input{background:#fff;border:2px solid var(--line);border-radius:14px;min-height:52px;padding:10px 14px;font-size:18px;width:100%}
+input:focus{border-color:var(--sun);outline:none}
+header{display:flex;align-items:center;gap:10px;padding:14px clamp(16px,3vw,28px);max-width:960px;margin:0 auto}
+header h1{margin:0 auto 0 0;font-size:26px;font-weight:900}
+header h1 span{background:var(--sun);padding:2px 12px;border-radius:12px}
+#who{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw}
+.small{min-height:40px;font-size:15px;padding:0 14px}
+main{padding:4px clamp(16px,3vw,28px) 48px;max-width:960px;margin:0 auto}
+.hello{font-size:clamp(26px,4.5vw,40px);font-weight:900;line-height:1.1;margin:6px 0 16px}
+.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.go button{min-height:120px;border-radius:26px;font-size:clamp(26px,4vw,34px);font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.go button small{font-size:15px;font-weight:700;opacity:.7}
+#buyBtn{background:var(--sun)}
+#sellBtn{background:var(--green);color:#fff}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 0}
+.nums div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.nums b{display:block;font-size:22px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.nums span{font-size:14px;color:var(--mute)}
+.nums .g b{color:var(--green)}
+@media(max-width:620px){.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+h2{font-size:24px;font-weight:900;margin:28px 0 10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:42px;font-size:15px;font-weight:700;background:#fff;border:2px solid var(--line)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;font-variant-numeric:tabular-nums}
+.tbl th{text-align:start;font-size:13px;color:var(--mute);font-weight:700;padding:10px 12px;background:#faf8f3;border-bottom:2px solid var(--line)}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .n{text-align:end;white-space:nowrap}
+.tbl small{display:block;white-space:normal;font-size:12px;color:var(--mute)}
+@media(max-width:560px){#who{display:none}.tbl{font-size:14px}.tbl th,.tbl td{padding:8px}}
+.pill{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--chip)}
+.pill.sold{background:var(--greenL);color:var(--green)}
+.pill.road{background:#fff3c4}
+.pos{color:var(--green);font-weight:800}.neg{color:var(--red);font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:10px}
+.c{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.c .nm{font-weight:800;font-size:18px;line-height:1.2}
+.c .meta{font-size:14px;color:var(--mute)}
+.c .act{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.c .act button{flex:1;min-height:44px;font-size:16px}
+.c .act .s{background:var(--green);color:#fff}
+.c .act .a{background:var(--sun)}
+.c .big{font-size:22px;font-weight:900}
+.empty{padding:26px;border:2px dashed var(--line);border-radius:20px;color:var(--mute);text-align:center;grid-column:1/-1}
+.note{background:#fff3c4;border-radius:16px;padding:12px 14px;margin-top:12px;font-weight:600}
+/* login */
+#login{max-width:420px;margin:8vh auto 0;padding:0 16px}
+#login .card{background:#fff;border:2px solid var(--line);border-radius:26px;padding:24px}
+#login h2{margin:0 0 4px;font-size:30px}
+#login p{color:var(--mute);margin:0 0 16px}
+#login form{display:grid;gap:10px}
+#login .main{background:var(--ink);color:#fff;min-height:56px;font-size:18px}
+#login .msg{min-height:1.5em;font-weight:700;font-size:15px}
+#login .msg.err{color:var(--red)}#login .msg.ok{color:var(--green)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--chip);border-radius:16px;padding:4px;margin-bottom:16px}
+.tabs button{min-height:44px;background:transparent}
+.tabs button[aria-pressed=true]{background:#fff}
+.link{background:none;padding:0;min-height:32px;color:var(--mute);text-decoration:underline;font-weight:700;font-size:15px}
+/* wizard */
+dialog{border:0;border-radius:26px;padding:24px;width:min(520px,94vw);background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.2)}
+dialog::backdrop{background:rgba(36,33,29,.35)}
+.step{font-size:14px;color:var(--mute);font-weight:700}
+.q{font-size:28px;font-weight:900;line-height:1.1;margin:4px 0 14px}
+.money{position:relative}
+.money input{font-size:38px;font-weight:900;padding-inline-end:64px;min-height:72px}
+.money span{position:absolute;inset-inline-end:18px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:900;color:var(--mute)}
+.lbl{font-weight:800;margin:14px 0 8px;font-size:16px}
+.wfoot{display:flex;gap:10px;margin-top:20px}
+.wfoot button{flex:1;min-height:56px;font-size:18px}
+.wfoot .next{background:var(--ink);color:#fff;flex:2}
+.wfoot .go2{background:var(--green);color:#fff;flex:2}
+.pick{display:grid;gap:8px;max-height:46vh;overflow-y:auto}
+.pick button{text-align:start;background:#fff;border:2px solid var(--line);padding:10px 14px;min-height:60px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pick button small{color:var(--mute);font-weight:700;white-space:nowrap}
+.win{text-align:center;padding:8px 0}
+.win .amt{font-size:clamp(54px,14vw,80px);font-weight:900;line-height:1;color:var(--green)}
+.win .amt.neg{color:var(--red)}
+@media(prefers-reduced-motion:no-preference){.win .amt{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.3);opacity:0}}}
+.form{display:grid;gap:10px}
+.form label{display:grid;gap:4px;font-weight:700;font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+#toast{position:fixed;inset-inline:0;bottom:20px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:12px 20px;border-radius:16px;font-weight:700;display:none;z-index:9}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>Товарка</span></h1>
+  <span id="who"></span>
+  <button class="small" id="logout" hidden>Выйти</button>
+</header>
+
+<section id="login" hidden>
+  <div class="card">
+    <div class="tabs" id="authTabs">
+      <button type="button" data-m="in" aria-pressed="true">Войти</button>
+      <button type="button" data-m="up" aria-pressed="false">Регистрация</button>
+    </div>
+    <h2 id="authTitle">С возвращением</h2>
+    <p id="authSub">Введи почту и пароль</p>
+    <form id="authForm">
+      <input id="aEmail" type="email" autocomplete="email" placeholder="Почта" required>
+      <input id="aPass" type="password" autocomplete="current-password" placeholder="Пароль" minlength="6" required>
+      <button class="main" id="aGo">Войти</button>
+      <div class="msg" id="aMsg"></div>
+      <button type="button" class="link" id="aForgot">Забыл пароль</button>
+    </form>
+    <form id="newPassForm" hidden>
+      <input id="aNewPass" type="password" autocomplete="new-password" placeholder="Новый пароль" minlength="6" required>
+      <button class="main">Сохранить пароль</button>
+      <div class="msg" id="aMsg2"></div>
+    </form>
+  </div>
+</section>
+
+<main id="app" hidden>
+  <div class="hello" id="hello">Привет!</div>
+  <div class="go">
+    <button id="buyBtn">Купил<small>новая вещь или лот</small></button>
+    <button id="sellBtn">Продал<small>выбрать вещь</small></button>
+  </div>
+  <div class="nums">
+    <div class="g"><b id="nMonth">0 zł</b><span>заработал в этом месяце</span></div>
+    <div><b id="nPlan">0 zł</b><span>план на этот месяц</span></div>
+    <div><b id="nMoney">0 zł</b><span id="nMoneyL">денег в вещах сейчас</span></div>
+    <div class="g"><b id="nAll">0 zł</b><span>заработал всего</span></div>
+  </div>
+
+  <h2>По месяцам</h2>
+  <div id="months"></div>
+
+  <h2>Вещи</h2>
+  <div class="chips" id="filter">
+    <button data-s="" aria-pressed="true">Все</button>
+    <button data-s="have" aria-pressed="false">У меня</button>
+    <button data-s="road" aria-pressed="false">Едут</button>
+    <button data-s="sold" aria-pressed="false">Проданы</button>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="note" id="tip" hidden></div>
+</main>
+
+<div id="setup" hidden style="max-width:520px;margin:10vh auto;padding:0 16px"><div class="empty">Сайт ещё не подключён к базе. Впиши адрес и ключ Supabase в файл config.js.</div></div>
+
+<dialog id="wiz"><div id="wizBody"></div></dialog>
+<div id="toast"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>new Intl.NumberFormat('pl-PL',{maximumFractionDigits:0}).format(Math.round(n||0))+' zł';
+const sfmt=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dstr(new Date());
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const okDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const days=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const MON=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const CATS=['Одежда','Обувь','Сумки','Другое'];
+const BRANDS=['Nike','Carhartt','Stone Island','Alo Yoga','Supreme','Другой'];
+// поле в приложении -> колонка в базе
+const COLS={name:'name',brand:'brand',cat:'cat',lot:'lot',buyPrice:'buy_price',delivery:'delivery',buyDate:'buy_date',arriveDate:'arrive_date',planMin:'plan_min',planMax:'plan_max',sellPrice:'sell_price',sellDate:'sell_date'};
+const NUMS=['buyPrice','delivery','planMin','planMax','sellPrice'];
+const DATES=['buyDate','arriveDate','sellDate'];
+
+let sb=null,items=[],filt='',w={};
+
+const fromRow=r=>{const o={id:r.id};for(const[k,c]of Object.entries(COLS)){let v=r[c];if(NUMS.includes(k))v=v==null?null:+v;else if(k==='lot')v=!!v;else v=v??'';o[k]=v}return o};
+const toRow=o=>{const r={};for(const[k,c]of Object.entries(COLS)){if(!(k in o))continue;let v=o[k];
+  if(NUMS.includes(k))v=v===''||v==null||isNaN(+v)?null:+v;else if(DATES.includes(k))v=okDate(v)?v:null;else if(k==='lot')v=!!v;else v=v==null?'':String(v);r[c]=v}return r};
+
+const sold=i=>i.sellPrice!=null;
+const st=i=>sold(i)?'sold':okDate(i.arriveDate)?'have':'road';
+const cost=i=>(+i.buyPrice||0)+(+i.delivery||0);
+const profit=i=>sold(i)?(+i.sellPrice||0)-cost(i):null;
+const planMid=i=>{const a=i.planMin,b=i.planMax;if(a!=null&&b!=null)return(a+b)/2;return b??a??null};
+const planProfit=i=>{const m=planMid(i);return m==null?null:m-cost(i)};
+const held=i=>{const s=okDate(i.arriveDate)?i.arriveDate:i.buyDate;if(!okDate(s))return null;return days(s,sold(i)&&okDate(i.sellDate)?i.sellDate:today())};
+const mKey=s=>okDate(s)?s.slice(0,7):'';
+
+/* ---------- render ---------- */
+function render(){
+  const now=new Date(),cur=dstr(now).slice(0,7);
+  const S=items.filter(sold),left=items.filter(i=>!sold(i));
+  const mProfit=S.filter(i=>mKey(i.sellDate)===cur).reduce((a,i)=>a+profit(i),0);
+  const plan=items.filter(i=>mKey(i.buyDate)===cur).reduce((a,i)=>a+(planProfit(i)??0),0);
+  $('hello').textContent=items.length?`${MON[now.getMonth()]}: заработал ${fmt(mProfit)}`:'Привет! Нажми «Купил», чтобы начать';
+  $('nMonth').textContent=fmt(mProfit);
+  $('nPlan').textContent=fmt(plan);
+  $('nMoney').textContent=fmt(left.reduce((a,i)=>a+cost(i),0));
+  const lb=left.reduce((a,i)=>a+(+i.buyPrice||0),0),ld=left.reduce((a,i)=>a+(+i.delivery||0),0);
+  $('nMoneyL').textContent=ld?`в вещах: ${fmt(lb)} + доставка ${fmt(ld)}`:'денег в вещах сейчас';
+  $('nAll').textContent=fmt(S.reduce((a,i)=>a+profit(i),0));
+  const rows=[];for(let k=5;k>=0;k--){const d=new Date(now.getFullYear(),now.getMonth()-k,1),key=d.getFullYear()+'-'+pad(d.getMonth()+1);
+    const bought=items.filter(i=>mKey(i.buyDate)===key),soldM=S.filter(i=>mKey(i.sellDate)===key);
+    rows.push({l:MON[d.getMonth()],spent:bought.reduce((a,i)=>a+cost(i),0),del:bought.reduce((a,i)=>a+(+i.delivery||0),0),plan:bought.reduce((a,i)=>a+(planProfit(i)??0),0),fact:soldM.reduce((a,i)=>a+profit(i),0),n:soldM.length})}
+  while(rows.length>1&&!rows[0].spent&&!rows[0].fact)rows.shift();
+  $('months').innerHTML=rows.some(r=>r.spent||r.fact)?`<div class="scroll"><table class="tbl"><thead><tr><th>Месяц</th><th class="n">Купил на</th><th class="n">План</th><th class="n">Заработал</th><th class="n">Продаж</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.l)}</td><td class="n">${esc(fmt(r.spent))}${r.del?`<small>вещи ${esc(fmt(r.spent-r.del))} + доставка ${esc(fmt(r.del))}</small>`:''}</td><td class="n">${esc(sfmt(r.plan))}</td><td class="n ${r.fact<0?'neg':r.fact>0?'pos':''}">${esc(sfmt(r.fact))}</td><td class="n">${r.n}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Тут появятся цифры по месяцам, как только добавишь первую вещь</div>';
+  const list=items.filter(i=>!filt||st(i)===filt).sort((a,b)=>(sold(a)-sold(b))||String(b.buyDate||'').localeCompare(String(a.buyDate||'')));
+  $('cards').innerHTML=list.length?list.map(card).join(''):`<div class="empty">${items.length?'Тут пока пусто':'Пока ни одной вещи'}</div>`;
+  const stale=left.filter(i=>(held(i)||0)>30),tip=$('tip');
+  if(stale.length){tip.textContent=`${stale.length} вещ. лежат больше 30 дней. Может, пора снизить цену.`;tip.hidden=false}else tip.hidden=true;
+}
+function range(i){const a=i.planMin,b=i.planMax;if(a==null&&b==null)return'';if(a!=null&&b!=null&&a!==b)return`${fmt(a)} – ${fmt(b)}`;return fmt(b??a)}
+function card(i){const s=st(i),p=profit(i),label={sold:'Продана',road:'Едет',have:'У меня'}[s];
+  return `<div class="c" data-id="${esc(i.id)}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div class="nm">${esc(i.name)}</div><span class="pill ${s}">${label}</span></div>
+  <div class="meta">${esc([i.brand,i.cat,i.lot?'лот':''].filter(Boolean).join(' · '))}</div>
+  <div class="meta">купил ${esc(fmt(i.buyPrice))}${i.delivery?' + доставка '+esc(fmt(i.delivery)):''} = ${esc(fmt(cost(i)))}</div>
+  ${s==='sold'?`<div class="big ${p<0?'neg':'pos'}">${esc(sfmt(p))}</div><div class="meta">продал за ${esc(fmt(i.sellPrice))}${held(i)!=null?' · за '+held(i)+' дн.':''}</div>`
+   :`<div class="meta">план продажи: ${esc(range(i)||'не задан')}</div><div class="act">${s==='road'?'<button class="a" data-do="arrive">Приехала</button>':''}<button class="s" data-do="sell">Продал!</button></div>`}</div>`}
+
+$('filter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.s;for(const x of $('filter').children)x.setAttribute('aria-pressed',x===b);render()});
+$('cards').addEventListener('click',async e=>{const c=e.target.closest('.c');if(!c)return;const id=c.dataset.id,b=e.target.closest('button[data-do]');
+  if(b?.dataset.do==='sell')return sellWiz(id);
+  if(b?.dataset.do==='arrive'){try{await saveItem(id,{arriveDate:today()});toast('Отметил: приехала')}catch(err){toast(err.message)}return}
+  editWiz(id)});
+
+/* ---------- wizards ---------- */
+const W=$('wiz'),WB=$('wizBody');
+const open=()=>{if(!W.open)W.showModal()};
+W.addEventListener('click',e=>{if(e.target===W)W.close()});
+const chips=(list,cur,attr)=>`<div class="chips">${list.map(x=>`<button type="button" data-${attr}="${esc(x)}" aria-pressed="${x===cur}">${esc(x)}</button>`).join('')}</div>`;
+function bindChips(attr,key){WB.querySelectorAll(`[data-${attr}]`).forEach(b=>b.onclick=()=>{w[key]=b.dataset[attr];for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b)})}
+function dateRow(id,cur){const c=cur===today()?'Сегодня':cur===yesterday()?'Вчера':'Другой день';
+  return `<div class="chips" id="${id}c">${['Сегодня','Вчера','Другой день'].map(x=>`<button type="button" data-d="${x}" aria-pressed="${x===c}">${x}</button>`).join('')}</div><input type="date" id="${id}" value="${esc(cur)}" style="margin-top:8px" ${c==='Другой день'?'':'hidden'}>`}
+function bindDate(id){const r=$(id+'c'),d=$(id);r.onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of r.children)x.setAttribute('aria-pressed',x===b);
+  if(b.dataset.d==='Сегодня')d.value=today();else if(b.dataset.d==='Вчера')d.value=yesterday();d.hidden=b.dataset.d!=='Другой день';if(!d.hidden)d.focus()}}
+const numIn=id=>{const v=$(id).value.replace(',','.').trim();return v===''?null:+v};
+const bad=v=>v==null||isNaN(v);
+const moneyBox=(id,val,ph)=>`<div class="money"><input id="${id}" type="text" inputmode="decimal" placeholder="${esc(ph)}" value="${esc(val??'')}"><span>zł</span></div>`;
+
+function buyWiz(){w={step:1,cat:'',lot:false,buyDate:today()};buyStep();open()}
+function buyStep(){const s=w.step;
+  if(s===1){WB.innerHTML=`<div class="step">Шаг 1 из 4</div><div class="q">Что купил?</div>
+    <input id="wName" placeholder="Например: куртка Carhartt" value="${esc(w.name||'')}">
+    <div class="lbl">Бренд</div>${chips(BRANDS,w.brand,'br')}
+    <div class="lbl">Что это</div>${chips(CATS,w.cat,'cat')}
+    <label style="display:flex;gap:8px;align-items:center;margin-top:14px;font-weight:700"><input type="checkbox" id="wLot" style="width:22px;min-height:22px" ${w.lot?'checked':''}> Это лот, несколько вещей за одну сумму</label>
+    <div class="wfoot"><button type="button" id="wBack">Отмена</button><button type="button" class="next" id="wNext">Дальше</button></div>`;
+    bindChips('br','brand');bindChips('cat','cat');$('wName').focus();
+    $('wBack').onclick=()=>W.close();
+    $('wNext').onclick=()=>{w.name=$('wName').value.trim();if(!w.name){$('wName').focus();return}if(!w.cat)w.cat='Другое';w.lot=$('wLot').checked;w.step=2;buyStep()};
+    $('wName').onkeydown=e=>{if(e.key==='Enter')$('wNext').click()}}
+  if(s===2){WB.innerHTML=`<div class="step">Шаг 2 из 4</div><div class="q">За сколько купил?</div>
+    ${moneyBox('wPrice',w.buyPrice,'0')}
+    <div class="lbl">Доставка</div>${moneyBox('wDel',w.delivery,'0')}
+    <div class="wfoot"><button type="button" id="wBack">Назад</button><button type="button" class="next" id="wNext">Дальше</button></div>`;
+    $('wPrice').focus();
+    const keep=()=>{w.buyPrice=numIn('wPrice');w.delivery=numIn('wDel')};
+    $('wBack').onclick=()=>{keep();w.step=1;buyStep()};
+    $('wNext').onclick=()=>{keep();if(bad(w.buyPrice)){$('wPrice').focus();return}w.step=3;buyStep()}}
+  if(s===3){WB.innerHTML=`<div class="step">Шаг 3 из 4</div><div class="q">Когда купил?</div>${dateRow('wBuy',w.buyDate)}
+    <div class="wfoot"><button type="button" id="wBack">Назад</button><button type="button" class="next" id="wNext">Дальше</button></div>`;
+    bindDate('wBuy');
+    $('wBack').onclick=()=>{w.buyDate=$('wBuy').value||w.buyDate;w.step=2;buyStep()};
+    $('wNext').onclick=()=>{w.buyDate=$('wBuy').value||today();w.step=4;buyStep()}}
+  if(s===4){WB.innerHTML=`<div class="step">Шаг 4 из 4</div><div class="q">За сколько хочешь продать?</div>
+    <div class="two"><div><div class="lbl" style="margin-top:0">От</div>${moneyBox('wMin',w.planMin,'0')}</div><div><div class="lbl" style="margin-top:0">До</div>${moneyBox('wMax',w.planMax,'0')}</div></div>
+    <div class="lbl">Приехала уже?</div><div class="chips" id="wArr"><button type="button" data-a="1" aria-pressed="${w.here!==false}">Да, у меня</button><button type="button" data-a="0" aria-pressed="${w.here===false}">Ещё едет</button></div>
+    <div class="wfoot"><button type="button" id="wBack">Назад</button><button type="button" class="go2" id="wSave">Записать</button></div>`;
+    $('wArr').onclick=e=>{const b=e.target.closest('button');if(!b)return;w.here=b.dataset.a==='1';for(const x of $('wArr').children)x.setAttribute('aria-pressed',x===b)};
+    $('wMin').focus();
+    const keep=()=>{w.planMin=numIn('wMin');w.planMax=numIn('wMax')};
+    $('wBack').onclick=()=>{keep();w.step=3;buyStep()};
+    $('wSave').onclick=async e=>{keep();if(bad(w.planMax)&&bad(w.planMin)){$('wMax').focus();return}
+      if(bad(w.planMin))w.planMin=w.planMax;if(bad(w.planMax))w.planMax=w.planMin;
+      e.currentTarget.disabled=true;
+      try{await saveItem(null,{name:w.name,brand:w.brand&&w.brand!=='Другой'?w.brand:'',cat:w.cat,lot:w.lot,buyPrice:w.buyPrice,delivery:w.delivery,buyDate:w.buyDate,planMin:w.planMin,planMax:w.planMax,arriveDate:w.here===false?'':today()});
+        WB.innerHTML=`<div class="win"><div class="q">Записал!</div><div class="meta" style="font-size:18px">${esc(w.name)}<br>вложено ${esc(fmt((w.buyPrice||0)+(w.delivery||0)))}${w.delivery?' (вещь '+esc(fmt(w.buyPrice))+' + доставка '+esc(fmt(w.delivery))+')':''}</div><div class="wfoot"><button type="button" class="next" id="wOk">Супер</button></div></div>`;$('wOk').onclick=()=>W.close()}
+      catch(err){toast(err.message);$('wSave').disabled=false}}}
+}
+
+function sellWiz(id){w={id,sellDate:today()};
+  if(!id){if(!items.some(i=>!sold(i))){toast('Пока нечего продавать');return}sellPick()}else sellPrice();open()}
+function sellPick(){const left=items.filter(i=>!sold(i)).sort((a,b)=>String(b.buyDate||'').localeCompare(String(a.buyDate||'')));
+  WB.innerHTML=`<div class="step">Шаг 1 из 2</div><div class="q">Что продал?</div>
+  ${left.length>5?'<input id="wFind" placeholder="Найти…" style="margin-bottom:10px">':''}
+  <div class="pick" id="wPick">${left.map(i=>`<button type="button" data-id="${esc(i.id)}" data-n="${esc((i.name+' '+i.brand+' '+i.cat).toLowerCase())}"><span>${esc(i.name)}</span><small>${esc(fmt(cost(i)))}</small></button>`).join('')}</div>
+  <div class="wfoot"><button type="button" id="wBack">Отмена</button></div>`;
+  $('wBack').onclick=()=>W.close();
+  $('wPick').onclick=e=>{const b=e.target.closest('button');if(b){w.id=b.dataset.id;w.picked=true;sellPrice()}};
+  const f=$('wFind');if(f){f.focus();f.oninput=()=>{const q=f.value.toLowerCase();for(const b of $('wPick').children)b.hidden=!b.dataset.n.includes(q)}}}
+function sellPrice(){const it=items.find(i=>i.id===w.id);if(!it){W.close();return}
+  WB.innerHTML=`<div class="step">${w.picked?'Шаг 2 из 2':'Продажа'}</div><div class="q">За сколько продал «${esc(it.name)}»?</div>
+  ${moneyBox('wPrice',w.sellPrice,planMid(it)!=null?String(Math.round(planMid(it))):'0')}
+  <div class="meta" style="margin-top:8px;color:var(--mute)">${planMid(it)!=null?'План: '+esc(range(it))+'. ':''}Купил за ${esc(fmt(cost(it)))}.</div>
+  <div class="lbl">Когда?</div>${dateRow('wSell',w.sellDate)}
+  <div class="wfoot"><button type="button" id="wBack">${w.picked?'Назад':'Отмена'}</button><button type="button" class="go2" id="wNext">Продал!</button></div>`;
+  bindDate('wSell');$('wPrice').focus();
+  $('wBack').onclick=()=>w.picked?sellPick():W.close();
+  $('wPrice').onkeydown=e=>{if(e.key==='Enter')$('wNext').click()};
+  $('wNext').onclick=async e=>{const p=numIn('wPrice');if(bad(p)){$('wPrice').focus();return}
+    e.currentTarget.disabled=true;const sd=$('wSell').value||today();
+    try{await saveItem(w.id,{sellPrice:p,sellDate:sd,arriveDate:okDate(it.arriveDate)?it.arriveDate:sd});
+      const pr=p-cost(it);
+      WB.innerHTML=`<div class="win"><div class="q">${pr>=0?'Заработал':'В минус'}</div><div class="amt ${pr<0?'neg':''}">${esc(sfmt(pr))}</div><div class="meta" style="font-size:17px;margin-top:10px;color:var(--mute)">купил за ${esc(fmt(cost(it)))}, продал за ${esc(fmt(p))}</div><div class="wfoot"><button type="button" class="next" id="wOk">Супер</button></div></div>`;$('wOk').onclick=()=>W.close()}
+    catch(err){toast(err.message);$('wNext').disabled=false}}}
+
+function editWiz(id){const it=items.find(i=>i.id===id);if(!it)return;w={id,cat:it.cat};
+  const f=(k,l,t='text')=>`<label>${l}<input id="e_${k}" type="${t}" ${NUMS.includes(k)?'inputmode="decimal"':''} value="${esc(it[k]??'')}"></label>`;
+  WB.innerHTML=`<div class="q">${esc(it.name)}</div><div class="form">
+   ${f('name','Название')}
+   <div><div class="lbl" style="margin-top:0">Что это</div>${chips(CATS,it.cat,'cat')}</div>
+   <div class="two">${f('buyPrice','Купил за, zł')}${f('delivery','Доставка, zł')}</div>
+   <div class="two">${f('buyDate','Когда купил','date')}${f('arriveDate','Когда приехала','date')}</div>
+   <div class="two">${f('planMin','План от, zł')}${f('planMax','План до, zł')}</div>
+   <div class="two">${f('sellPrice','Продал за, zł')}${f('sellDate','Когда продал','date')}</div></div>
+   <div class="wfoot"><button type="button" id="eDel" style="color:var(--red)">Удалить</button><button type="button" id="wBack">Отмена</button><button type="button" class="next" id="wNext">Сохранить</button></div>`;
+  bindChips('cat','cat');open();
+  $('wBack').onclick=()=>W.close();
+  $('eDel').onclick=async()=>{const b=$('eDel');if(!b.dataset.c){b.dataset.c=1;b.textContent='Точно?';return}try{await removeItem(id);W.close();toast('Удалил')}catch(err){toast(err.message)}};
+  $('wNext').onclick=async()=>{const o={cat:w.cat||it.cat};for(const k of['name','buyPrice','delivery','buyDate','arriveDate','planMin','planMax','sellPrice','sellDate']){const v=$('e_'+k).value.trim();o[k]=NUMS.includes(k)?(v===''?null:+v.replace(',','.')):v}
+    if(!o.name){$('e_name').focus();return}
+    try{await saveItem(id,o);W.close();toast('Сохранил')}catch(err){toast(err.message)}}}
+
+$('buyBtn').onclick=buyWiz;$('sellBtn').onclick=()=>sellWiz();
+
+/* ---------- data ---------- */
+const nice=e=>new Error(/fetch|network/i.test(e?.message||'')?'Нет интернета, не сохранилось':'Не сохранилось: '+(e?.message||e));
+async function load(){const{data,error}=await sb.from('items').select('*').order('buy_date',{ascending:false});
+  if(error){toast('Не получилось загрузить вещи: '+error.message);return}items=data.map(fromRow);render()}
+async function saveItem(id,o){
+  if(id){const{data,error}=await sb.from('items').update(toRow(o)).eq('id',id).select().single();if(error)throw nice(error);items=items.map(i=>i.id===id?fromRow(data):i)}
+  else{const{data,error}=await sb.from('items').insert(toRow(o)).select().single();if(error)throw nice(error);items.push(fromRow(data))}
+  render()}
+async function removeItem(id){const{error}=await sb.from('items').delete().eq('id',id);if(error)throw nice(error);items=items.filter(i=>i.id!==id);render()}
+function toast(t){const b=$('toast');b.textContent=t;b.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>b.style.display='none',3500)}
+
+/* ---------- auth ---------- */
+let mode='in';
+const RU={'Invalid login credentials':'Неверная почта или пароль','User already registered':'Такая почта уже зарегистрирована. Нажми «Войти».','Email not confirmed':'Почта не подтверждена. Открой письмо и нажми ссылку.'};
+const tr=m=>RU[m]||(/at least 6/i.test(m)?'Пароль должен быть не короче 6 символов':/rate limit/i.test(m)?'Слишком много попыток, подожди немного':m);
+function setMode(m){mode=m;for(const b of $('authTabs').children)b.setAttribute('aria-pressed',b.dataset.m===m);
+  $('authTitle').textContent=m==='in'?'С возвращением':'Создай аккаунт';
+  $('authSub').textContent=m==='in'?'Введи почту и пароль':'Только почта и пароль, больше ничего';
+  $('aGo').textContent=m==='in'?'Войти':'Зарегистрироваться';$('aPass').autocomplete=m==='in'?'current-password':'new-password';
+  $('aForgot').hidden=m!=='in';msg('')}
+const msg=(t,ok)=>{$('aMsg').textContent=t;$('aMsg').className='msg '+(ok?'ok':'err')};
+$('authTabs').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('aEmail').value.trim(),password=$('aPass').value;$('aGo').disabled=true;msg('');
+  try{if(mode==='in'){const{error}=await sb.auth.signInWithPassword({email,password});if(error)msg(tr(error.message))}
+    else{const{data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+      if(error)msg(tr(error.message));else if(!data.session)msg('Почти готово! Мы отправили письмо, открой его и нажми ссылку.',true)}}
+  catch(err){msg('Нет связи. Проверь интернет.')}
+  $('aGo').disabled=false});
+$('aForgot').onclick=async()=>{const email=$('aEmail').value.trim();if(!email){msg('Сначала впиши почту');$('aEmail').focus();return}
+  const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});msg(error?tr(error.message):'Отправили письмо со ссылкой для нового пароля.',!error)};
+$('newPassForm').addEventListener('submit',async e=>{e.preventDefault();const{error}=await sb.auth.updateUser({password:$('aNewPass').value});
+  if(error){$('aMsg2').textContent=tr(error.message);$('aMsg2').className='msg err'}else{$('newPassForm').hidden=true;$('authForm').hidden=false;toast('Пароль сохранён');show(await sb.auth.getSession())}});
+$('logout').onclick=async()=>{await sb.auth.signOut();items=[]};
+
+function show(session){const s=session?.data?.session??session;
+  $('login').hidden=!!s;$('app').hidden=!s;$('logout').hidden=!s;$('who').textContent=s?.user?.email||'';
+  if(s)load()}
+
+/* ---------- boot ---------- */
+const cfg=window.TOVARKA||{};
+if(!cfg.url||!cfg.anonKey||!window.supabase){$('setup').hidden=false}
+else{
+  sb=window.supabase.createClient(cfg.url,cfg.anonKey);
+  let last=undefined;
+  sb.auth.onAuthStateChange((ev,session)=>{
+    if(ev==='PASSWORD_RECOVERY'){$('login').hidden=false;$('app').hidden=true;$('authForm').hidden=true;$('newPassForm').hidden=false;$('authTabs').hidden=true;$('authTitle').textContent='Новый пароль';$('authSub').textContent='Придумай новый пароль';return}
+    const uid=session?.user?.id||null;if(uid===last)return;last=uid;
+    setTimeout(()=>show(session),0)});
+}
+}
+</script>
+</body>
+</html>
