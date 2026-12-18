@@ -1,5 +1,5 @@
 // Ключи проекта Supabase. Это публичные ключи, их можно держать в коде сайта.
 window.TOVARKA = {
-  url: "",
+  url: "https://brmqlxvsrqqpmudgbmxb.supabase.co",
   anonKey: ""
 };
